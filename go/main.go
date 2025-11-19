@@ -13,6 +13,24 @@ func simpleSum(elements []int) int {
 	return sum
 }
 
+func twoSum(elements []int) int {
+	var sum1 int
+	var sum2 int
+	var iterations = len(elements) / 2
+	// Optimized: Process elements in pairs sequentially for better cache locality
+	// while maintaining instruction-level parallelism with two independent accumulators
+	// This creates two smaller serial dependency chains, increasing instruction-level parallelism
+	for i := 0; i < iterations; i++ {
+		sum1 += elements[2*i]   // Even indices: 0, 2, 4, ...
+		sum2 += elements[2*i+1] // Odd indices: 1, 3, 5, ...
+	}
+	// Handle odd-length arrays
+	if len(elements)%2 != 0 {
+		sum1 += elements[len(elements)-1]
+	}
+	return sum1 + sum2
+}
+
 func simpleSumWithGoroutines(elements []int) int {
 	ch := make(chan int)
 	var wg sync.WaitGroup
@@ -53,23 +71,6 @@ func simpleSumWithGoroutines(elements []int) int {
 	return sum
 }
 
-func twoSum(elements []int) int {
-	var sum1 int
-	var sum2 int
-	var iterations = len(elements) / 2
-	// Optimized: Process elements in pairs sequentially for better cache locality
-	// while maintaining instruction-level parallelism with two independent accumulators
-	for i := 0; i < iterations; i++ {
-		sum1 += elements[2*i]   // Even indices: 0, 2, 4, ...
-		sum2 += elements[2*i+1] // Odd indices: 1, 3, 5, ...
-	}
-	// Handle odd-length arrays
-	if len(elements)%2 != 0 {
-		sum1 += elements[len(elements)-1]
-	}
-	return sum1 + sum2
-}
-
 func fourSum(elements []int) int {
 	var sum1 int
 	var sum2 int
@@ -82,7 +83,48 @@ func fourSum(elements []int) int {
 		sum3 += elements[4*i+2]
 		sum4 += elements[4*i+3]
 	}
+
+	// If iteration is not divisible by 4, add last elements to the sum
+	// proccessedNumbers := 4 * iterations
+	// if proccessedNumbers < len(elements) {
+	// 	for i := proccessedNumbers; i < len(elements); i++ {
+	// 		sum += elements[i]
+	// 	}
+	// }
+
 	return sum1 + sum2 + sum3 + sum4
+}
+
+func EightSum(elements []int) int {
+	var sum1 int
+	var sum2 int
+	var sum3 int
+	var sum4 int
+	var sum5 int
+	var sum6 int
+	var sum7 int
+	var sum8 int
+	var iterations = len(elements) / 8
+	for i := 0; i < iterations; i++ {
+		sum1 += elements[8*i]
+		sum2 += elements[8*i+1]
+		sum3 += elements[8*i+2]
+		sum4 += elements[8*i+3]
+		sum5 += elements[8*i+4]
+		sum6 += elements[8*i+5]
+		sum7 += elements[8*i+6]
+		sum8 += elements[8*i+7]
+	}
+
+	// If iteration is not divisible by 8, add last elements to the sum
+	sum := sum1 + sum2 + sum3 + sum4 + sum5 + sum6 + sum7 + sum8
+	// proccessedNumbers := 8 * iterations
+	// if proccessedNumbers < len(elements) {
+	// 	for i := proccessedNumbers; i < len(elements); i++ {
+	// 		sum += elements[i]
+	// 	}
+	// }
+	return sum
 }
 
 func fourSumWithGoroutines(elements []int) int {

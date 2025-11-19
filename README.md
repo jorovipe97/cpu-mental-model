@@ -1,4 +1,13 @@
-# The Waste
+# CPU Model
+
+Run all benchmark tests with the following commands:
+
+```sh
+cd go
+go test -benchmem -bench=.
+```
+
+## The Waste
 
 At the end a CPU only understand assembly language. Each CPU has a specific instruction set depending on the architecture.
 

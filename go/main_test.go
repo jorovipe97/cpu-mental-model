@@ -37,6 +37,11 @@ func TestSums(t *testing.T) {
 		t.Errorf("Expected 5050, got %d", sum)
 	}
 
+	// sum = EightSum(elements)
+	// if sum != 5050 {
+	// 	t.Errorf("Expected 5050, got %d", sum)
+	// }
+
 	fmt.Println("All sums are correct")
 }
 
@@ -54,6 +59,36 @@ func TestSimpleSumWithGoroutines(t *testing.T) {
 
 	fmt.Println("All sums are correct")
 }
+
+// func TestTwoSumOddLength(t *testing.T) {
+// 	length := 101
+// 	elements := make([]int, length)
+// 	for i := range elements {
+// 		elements[i] = i + 1
+// 	}
+
+// 	sum := twoSum(elements)
+// 	if sum != 5151 {
+// 		t.Errorf("Expected 5050, got %d", sum)
+// 	}
+
+// 	fmt.Println("All sums are correct")
+// }
+
+// func TestFourSumOddLength(t *testing.T) {
+// 	length := 101
+// 	elements := make([]int, length)
+// 	for i := range elements {
+// 		elements[i] = i + 1
+// 	}
+
+// 	sum := fourSum(elements)
+// 	if sum != 5151 {
+// 		t.Errorf("Expected 5151, got %d", sum)
+// 	}
+
+// 	fmt.Println("All sums are correct")
+// }
 
 func TestFourSumWithGoroutines(t *testing.T) {
 	length := 100
@@ -155,6 +190,18 @@ func BenchmarkFiveSum_100(b *testing.B) {
 	}
 }
 
+// func BenchmarkEightSum_100(b *testing.B) {
+// 	length := 100
+// 	elements := make([]int, length)
+// 	for i := range elements {
+// 		elements[i] = i + 1
+// 	}
+// 	b.ResetTimer()
+// 	for i := 0; i < b.N; i++ {
+// 		EightSum(elements)
+// 	}
+// }
+
 func BenchmarkTenSum_100(b *testing.B) {
 	length := 100
 	elements := make([]int, length)
@@ -255,6 +302,18 @@ func BenchmarkFiveSum_8000(b *testing.B) {
 	}
 }
 
+func BenchmarkEightSum_8000(b *testing.B) {
+	length := 8000
+	elements := make([]int, length)
+	for i := range elements {
+		elements[i] = i + 1
+	}
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		EightSum(elements)
+	}
+}
+
 func BenchmarkTenSum_8000(b *testing.B) {
 	length := 8000
 	elements := make([]int, length)
@@ -345,6 +404,18 @@ func BenchmarkFiveSum_16000(b *testing.B) {
 	}
 }
 
+func BenchmarkEightSum_16000(b *testing.B) {
+	length := 16000
+	elements := make([]int, length)
+	for i := range elements {
+		elements[i] = i + 1
+	}
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		EightSum(elements)
+	}
+}
+
 func BenchmarkTenSum_16000(b *testing.B) {
 	length := 16000
 	elements := make([]int, length)
@@ -431,6 +502,18 @@ func BenchmarkFiveSum_1Million(b *testing.B) {
 	}
 }
 
+func BenchmarkEightSum_1Million(b *testing.B) {
+	length := 1000000
+	elements := make([]int, length)
+	for i := range elements {
+		elements[i] = i + 1
+	}
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		EightSum(elements)
+	}
+}
+
 func BenchmarkTenSum_1Million(b *testing.B) {
 	length := 1000000
 	elements := make([]int, length)
@@ -513,6 +596,18 @@ func BenchmarkFiveSum_100Million(b *testing.B) {
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
 		fiveSum(elements)
+	}
+}
+
+func BenchmarkEightSum_100Million(b *testing.B) {
+	length := 100000000
+	elements := make([]int, length)
+	for i := range elements {
+		elements[i] = i + 1
+	}
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		EightSum(elements)
 	}
 }
 
